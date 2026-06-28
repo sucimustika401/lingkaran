@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Garden: Lingkaran Cantik 🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLING (TEMA COQUETTE) --- */
+        :root {
+            --bg-color: #FAF4F0;     /* Krem Vintage Coquette */
+            --primary-pink: #F3D1D1; /* Rose Pastel */
+            --accent-pink: #E2A3A3;  /* Dusty Rose */
+            --text-dark: #4A3329;    /* Cokelat Estetik */
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Navigasi */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: var(--card-bg);
+            border-bottom: 2px solid var(--primary-pink);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links button:hover {
+            color: var(--accent-pink);
+            transform: scale(1.05);
+        }
+
+        /* Konten Utama */
+        .content-container {
+            padding: 40px 20px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Animasi Fade In Up */
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HERO AREA HOME */
+        .hero {
+            text-align: center;
+            padding: 60px 40px;
+            background: var(--card-bg);
+            border-radius: 30px;
+            border: 2px solid var(--primary-pink);
+            box-shadow: 0 15px 35px rgba(226, 163, 163, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before, .hero::after {
+            content: "🎀 🌸 🎀 🌸 🎀";
+            position: absolute;
+            font-size: 14px;
+            opacity: 0.4;
+            letter-spacing: 5px;
+        }
+        .hero::before { top: 15px; left: 20px; }
+        .hero::after { bottom: 15px; right: 20px; }
+
+        .hero-border-inner {
+            border: 1px dashed var(--accent-pink);
+            padding: 40px 20px;
+            border-radius: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            color: #61463b;
+        }
+
+        .ribbon-icon {
+            font-size: 70px;
+            display: block;
+            margin-bottom: 10px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(226, 163, 163, 0.15);
+            border: 1px solid var(--primary-pink);
+            margin-bottom: 25px;
+        }
+
+        .title-page {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        h3 {
+            margin-bottom: 15px;
+            color: var(--accent-pink);
+        }
+
+        p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        /* --- STYLING UNSUR LINGKARAN PRESISI PERBAIKAN --- */
+        .unsur-item {
+            background: #FFFDFB;
+            border: 1px dashed var(--primary-pink);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .unsur-layout {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-top: 10px;
+        }
+
+        .unsur-text {
+            flex: 1;
+        }
+
+        .unsur-canvas {
+            width: 130px;
+            height: 130px;
+            border: 3px solid var(--accent-pink);
+            border-radius: 50%;
+            position: relative;
+            background: #FFF9F9;
+            flex-shrink: 0;
+            overflow: hidden; /* Memastikan komponen juring/tembereng terpotong rapi sesuai kurva */
+        }
+
+        .center-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-dark);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        /* Jari-jari: berpusat mutlak di titik tengah */
+        .line-r {
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: #E88A8A;
+            top: 50%;
+            left: 50%;
+            transform-origin: left center;
+            transform: translateY(-50%) rotate(-30deg);
+        }
+
+        /* Diameter: membelah penuh dari ujung ke ujung melewati pusat */
+        .line-d {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: #77A6B6;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+        }
+
+        /* Busur: Menempel presisi pada outline luar lingkaran */
+        .arc-b {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid transparent;
+            border-top-color: #94B49F;
+            border-radius: 50%;
+            top: -3px; /* Kompensasi border canvas luar */
+            left: -3px;
+            width: calc(100% + 6px);
+            height: calc(100% + 6px);
+            transform: rotate(45deg);
+            box-sizing: border-box;
+        }
+
+        /* Tali Busur: Menghubungkan dua titik kurva secara lurus */
+        .line-tb {
+            position: absolute;
+            width: 86.6%; /* Berdasarkan kalkulasi trigonometri geometri lingkaran */
+            height: 3px;
+            background: #D9A05B;
+            top: 25%;
+            left: 6.7%;
+        }
+
+        /* Juring: Terpotong manis berbentuk potongan pai */
+        .sector-j {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(from 0deg, rgba(243, 209, 209, 0.7) 75deg, transparent 75deg);
+            border-radius: 50%;
+            top: 0;
+            left: 0;
+        }
+
+        /* Tembereng: Area di atas tali busur diarsir warna */
+        .segment-t {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(148, 180, 159, 0.4);
+            border-radius: 50%;
+            top: 0;
+            left: 0;
+            clip-path: inset(0 0 75% 0); /* Presisi memotong bagian atas di batas tali busur */
+        }
+
+        /* Apotema: Tegak lurus dari pusat menuju titik tengah tali busur */
+        .line-ap {
+            position: absolute;
+            width: 3px;
+            height: 25%;
+            background: #8A7968;
+            top: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Box Rumus */
+        .formula-box {
+            background: #FFFDFB;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 1px dashed var(--accent-pink);
+            text-align: center;
+        }
+
+        .math-display {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #33221a;
+        }
+
+        /* Kuis & Input */
+        .btn-start, .btn-submit {
+            background: var(--primary-pink);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            color: var(--text-dark);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-start:hover, .btn-submit:hover {
+            background: var(--accent-pink);
+            box-shadow: 0 5px 15px rgba(226,163,163,0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 20px;
+            margin-bottom: 12px;
+            background: #FFF;
+            border: 1px solid var(--primary-pink);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .btn-option:hover {
+            background: var(--bg-color);
+            border-color: var(--accent-pink);
+        }
+
+        .input-isian, .input-uraian {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--primary-pink);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            outline: none;
+            background-color: #FFFDFB;
+        }
+
+        .input-isian:focus, .input-uraian:focus {
+            border-color: var(--accent-pink);
+        }
+
+        .pembahasan {
+            background: #FAFAFA;
+            padding: 15px;
+            border-left: 3px solid var(--accent-pink);
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .unsur-layout {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Circle Garden 🎀</div>
+        <ul class="nav-links">
+            <li><button onclick="showPage('home')">Home</button></li>
+            <li><button onclick="showPage('materi')">Materi</button></li>
+            <li><button onclick="showPage('kalkulator')">Kalkulator</button></li>
+            <li><button onclick="showPage('contoh')">Contoh Soal</button></li>
+            <li><button onclick="showPage('simulasi')">Simulasi Kuis</button></li>
+        </ul>
+    </nav>
+
+    <main class="content-container">
+        
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-border-inner">
+                    <span class="ribbon-icon">🎀</span>
+                    <h1>Selamat Datang di<br>Circle Garden</h1>
+                    <p>Mari jelajahi rahasia geometri Lingkaran Kelas VIII SMP dengan ruang belajar yang teduh, anggun, dan menyenangkan. Sudah siap menguji kemampuan hebatmu hari ini?</p>
+                    <button class="btn-start" onclick="showPage('materi')">Mulai Petualangan Belajar ✨</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="materi" class="page">
+            <h2 class="title-page">Materi Lengkap Lingkaran</h2>
+            
+            <div class="card fade-in-up">
+                <h3>1. Pengertian Lingkaran</h3>
+                <p>Lingkaran adalah kurva tertutup sederhana yang merupakan tempat kedudukan titik-titik yang berjarak sama terhadap suatu titik tertentu (titik pusat). Jarak dari titik pusat ke tepi kurva disebut jari-jari (r).</p>
+            </div>
+
+            <div class="card fade-in-up" style="animation-delay: 0.1s;">
+                <h3>2. Unsur-Unsur Lingkaran</h3>
+                <p style="margin-bottom: 20px;">Berikut adalah komponen pembentuk lingkaran beserta visualisasi mandirinya:</p>
+                
+                <div class="unsur-item">
+                    <h4>✨ Titik Pusat (O)</h4>
+                    <div class="unsur-layout">
+                        <div class="unsur-canvas"><div class="center-dot"></div></div>
+                        <div class="unsur-text"><p>Titik tetap yang berada tepat di tengah-tengah lingkaran. Menjadi acuan jarak bagi seluruh tepi kurva.</p></div>
+                    </div>
+                </div>
+
+                <div class="unsur-item">
+                    <h4>✨ Jari-Jari (r)</h4>
+                    <div class="unsur-layout">
+                        <div class="unsur-canvas"><div class="center-dot"></div><div class="line-r"></div></div>
+                        <div class="unsur-text"><p>Garis lurus yang menghubungkan titik pusat dengan salah satu titik pada keliling kurva lingkaran.</p></div>
+                    </div>
+                </div>
+
+                <div class="unsur-item">
+                    <h4>✨ Diameter (d)</h4>
+                    <div class="unsur-layout">
+                        <div class="unsur-canvas"><div class="center-dot"></div><div class="line-d"></div></div>
+                        <div class="unsur-text"><p>Garis lurus yang menghubungkan dua titik pada keliling lingkaran dan wajib melewati titik pusat (d = 2 &times; r).</p></div>
+                    </div>
+                </div>
+
+                <div class="unsur-item">
+                    <h4>✨ Busur Lingkaran</h4>
+                    <div class="unsur-layout">
+                        <div class="unsur-canvas"><div class="arc-b"></div></div>
+                        <div class="unsur-text"><p>Garis lengkung yang merupakan bagian dari keliling lingkaran, menghubungkan dua titik sebarang pada lingkaran.</p></div>
+                    </div>
+                </div>
+
+                <div class="unsur-item">
+                    <h4>✨ Tali Busur</h4>
+                    <div class="unsur-layout">
+                        <div class="unsur-canvas"><div class="line-tb"></div></div>
+                        <div class="unsur-text"><p>Garis lurus di dalam lingkaran yang memotong keliling pada dua titik, tetapi tidak melewati titik pusat.</p></div>
+                    </div>
+                </div>
+
+                <div class="unsur-item">
+                    <h4>✨ Juring Lingkaran</h4>
+                    <div class="unsur-layout">
+                        <div class="unsur-canvas"><div class="sector-j"></div><div class="center-dot"></div></div>
+                        <div class="unsur-text"><p>Daerah di dalam lingkaran yang dibatasi oleh dua buah jari-jari dan sebuah busur lingkaran di hadapannya.</p></div>
+                    </div>
+                </div>
+
+                <div class="unsur-item">
+                    <h4>✨ Tembereng</h4>
+                    <div class="unsur-layout">
+                        <div class="unsur-canvas"><div class="segment-t"></div><div class="line-tb"></div></div>
+                        <div class="unsur-text"><p>Daerah di dalam lingkaran yang dibatasi oleh sebuah tali busur dan busur lingkaran.</p></div>
+                    </div>
+                </div>
+
+                <div class="unsur-item">
+                    <h4>✨ Apotema</h4>
+                    <div class="unsur-layout">
+                        <div class="unsur-canvas"><div class="center-dot"></div><div class="line-tb"></div><div class="line-ap"></div></div>
+                        <div class="unsur-text"><p>Garis terpendek yang menghubungkan titik pusat lingkaran dengan bagian tengah tali busur secara tegak lurus (90&deg;).</p></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card fade-in-up" style="animation-delay: 0.2s;">
+                <h3>3. Rumus Utama Lingkaran</h3>
+                <p>Untuk mencari Luas dan Keliling, kita memerlukan nilai konstanta &pi; (Pi). Nilai &pi; &approx; 3,14 atau &pi; = 22/7 jika jari-jarinya kelipatan 7.</p>
+                
+                <div class="formula-box">
+                    <p><strong>Rumus Luas (L):</strong></p>
+                    <p class="math-display">L = &pi; &times; r<sup>2</sup> &nbsp; atau &nbsp; L = &frac14; &times; &pi; &times; d<sup>2</sup></p>
+                </div>
+
+                <div class="formula-box">
+                    <p><strong>Rumus Keliling (K):</strong></p>
+                    <p class="math-display">K = 2 &times; &pi; &times; r &nbsp; atau &nbsp; K = &pi; &times; d</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="kalkulator" class="page">
+            <h2 class="title-page">Kalkulator Lingkaran Otomatis</h2>
+            <div class="card">
+                <h3 style="text-align: center; margin-bottom: 10px;">Hitung Cepat Luas & Keliling 🎀</h3>
+                <p style="text-align: center; font-size: 0.95rem; color: #666; margin-bottom: 25px;">Ketikkan ukuran jari-jari lingkaran di bawah ini untuk menghitung hasilnya secara instan.</p>
+                
+                <div style="margin-bottom: 20px;">
+                    <label for="jariJari" style="display: block; margin-bottom: 8px; font-weight: 600;">Masukkan Panjang Jari-jari (r) dalam cm:</label>
+                    <input type="number" id="jariJari" class="input-isian" placeholder="Contoh: 7, 14, 10">
+                </div>
+                
+                <button class="btn-submit" onclick="hitungKalkulator()" style="width: 100%; padding: 14px;">Hitung Sekarang ✨</button>
+
+                <div id="boxHasilKalkulator" class="pembahasan" style="display: none; margin-top: 25px; padding: 20px;">
+                    <h4 style="color: var(--text-dark); margin-bottom: 12px; border-bottom: 1px dashed var(--primary-pink); padding-bottom: 5px;">Hasil Analisis Rumus:</h4>
+                    <p id="hasilLuas" style="margin-bottom: 8px;"></p>
+                    <p id="hasilKeliling" style="margin-bottom: 0;"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contoh" class="page">
+            <h2 class="title-page">Contoh Soal & Pembahasan</h2>
+            <div class="card">
+                <div class="soal-item">
+                    <p><strong>Contoh 1:</strong> Hitunglah luas lingkaran yang memiliki jari-jari 14 cm!</p>
+                    <div class="pembahasan">
+                        <strong>Jawaban:</strong><br>
+                        Diketahui r = 14 cm (kelipatan 7, gunakan &pi; = 22/7)<br>
+                        L = &pi; &times; r<sup>2</sup><br>
+                        L = (22/7) &times; 14 &times; 14<br>
+                        L = 22 &times; 2 &times; 14 = <strong>616 cm<sup>2</sup></strong>
+                    </div>
+                </div>
+
+                <div class="soal-item">
+                    <p><strong>Contoh 2:</strong> Sebuah ban sepeda memiliki diameter 50 cm. Tentukan keliling ban tersebut!</p>
+                    <div class="pembahasan">
+                        <strong>Jawaban:</strong><br>
+                        Diketahui d = 50 cm (bukan kelipatan 7, gunakan &pi; = 3,14)<br>
+                        K = &pi; &times; d<br>
+                        K = 3,14 &times; 50 = <strong>157 cm</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulasi" class="page">
+            <h2 class="title-page">Simulasi Latihan Soal 🎀</h2>
+            
+            <div id="quiz-box" class="card">
+                <div id="quiz-header">
+                    <h3 id="tipe-soal-title">Tipe Soal: Pilihan Ganda</h3>
+                    <p id="progress-text">Soal 1 dari 15</p>
+                </div>
+                <div id="question-area"></div>
+            </div>
+
+            <div id="result-box" class="card" style="display:none;">
+                <h3>Evaluasi Hasil Belajar 🎉</h3>
+                <p id="score-text-pg"></p>
+                <p id="score-text-isian"></p>
+                <div class="pembahasan-uraian-box">
+                    <h4>Kunci Jawaban Soal Uraian (Koreksi Mandiri):</h4>
+                    <div id="kunci-uraian-area"></div>
+                </div>
+                <button class="btn-start" onclick="restartQuiz()">Coba Lagi ✨</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function hitungKalkulator() {
+            const inputJari = document.getElementById('jariJari');
+            const boxHasil = document.getElementById('boxHasilKalkulator');
+            const txtLuas = document.getElementById('hasilLuas');
+            const txtKeliling = document.getElementById('hasilKeliling');
+
+            const r = parseFloat(inputJari.value);
+
+            if (isNaN(r) || r <= 0) {
+                alert("Silakan masukkan nilai jari-jari yang benar dan positif ya! 🎀");
+                return;
+            }
+
+            const pi = 3.14159;
+            const luas = pi * r * r;
+            const keliling = 2 * pi * r;
+
+            txtLuas.innerHTML = `&#10145; <strong>Luas Lingkaran (L):</strong> &pi; &times; ${r}<sup>2</sup> = <strong>${luas.toFixed(2)} cm&sup2;</strong>`;
+            txtKeliling.innerHTML = `&#10145; <strong>Keliling Lingkaran (K):</strong> 2 &times; &pi; &times; ${r} = <strong>${keliling.toFixed(2)} cm</strong>`;
+
+            boxHasil.style.display = "block";
+        }
+
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const activePage = document.getElementById(pageId);
+            activePage.classList.add('active');
+            
+            activePage.classList.remove('fade-in-up');
+            void activePage.offsetWidth; 
+            activePage.classList.add('fade-in-up');
+
+            if(pageId === 'simulasi') {
+                restartQuiz();
+            }
+        }
+
+        const bankSoal = [
+            { type: 'pg', question: "Daerah di dalam lingkaran yang dibatasi oleh dua jari-jari dan satu busur disebut...", options: ["Tembereng", "Juring", "Apotema", "Busur"], answer: 1 },
+            { type: 'pg', question: "Jika jari-jari suatu lingkaran adalah 10 cm, berapakah diameternya?", options: ["5 cm", "15 cm", "20 cm", "30 cm"], answer: 2 },
+            { type: 'pg', question: "Rumus Keliling lingkaran jika diketahui diameternya (d) adalah...", options: ["&pi; &times; d", "2 &times; &pi; &times; d", "&pi; &times; r<sup>2</sup>", "2 &times; &pi; &times; r<sup>2</sup>"], answer: 0 },
+            { type: 'pg', question: "Hitunglah keliling lingkaran yang memiliki diameter 14 cm!", options: ["22 cm", "44 cm", "88 cm", "154 cm"], answer: 1 },
+            { type: 'pg', question: "Sebuah lingkaran mempunyai luas 154 cm². Jari-jari lingkaran tersebut adalah...", options: ["7 cm", "14 cm", "21 cm", "28 cm"], answer: 0 },
+            
+            { type: 'isian', question: "Garis terpendek yang menghubungkan titik pusat lingkaran dengan tali busur disebut...", answer: "apotema" },
+            { type: 'isian', question: "Jika keliling lingkaran adalah 62,8 cm, berapakah diameternya? (Gunakan &pi; = 3,14)", answer: "20" },
+            { type: 'isian', question: "Perbandingan keliling lingkaran dengan diameternya menghasilkan konstanta yang dinamakan...", answer: "pi" },
+            { type: 'isian', question: "Panjang diameter lingkaran sama dengan ... kali panjang jari-jarinya.", answer: "2" },
+            { type: 'isian', question: "Luas lingkaran dengan jari-jari 20 cm adalah ... cm². (Gunakan &pi; = 3,14)", answer: "1256" },
+
+            { type: 'uraian', question: "Sebuah taman berbentuk lingkaran memiliki jari-jari 21 meter. Di sekeliling taman tersebut akan ditanami pohon dengan jarak antar pohon 3 meter. Hitunglah banyak pohon yang dibutuhkan!", kunci: "Keliling = 2 &times; 22/7 &times; 21 = 132 meter. Banyak pohon = 132 / 3 = 44 pohon." },
+            { type: 'uraian', question: "Jelaskan perbedaan mendasar antara Juring dan Tembereng lingkaran!", kunci: "Juring dibatasi oleh dua buah jari-jari dan satu busur, sedangkan Tembereng dibatasi oleh satu tali busur dan satu busur." },
+            { type: 'uraian', question: "Hitunglah luas juring lingkaran jika sudut pusatnya 90 derajat dan jari-jarinya 14 cm!", kunci: "Luas Juring = (90/360) &times; Luas Lingkaran = 1/4 &times; (22/7 &times; 14 &times; 14) = 1/4 &times; 616 = 154 cm²." },
+            { type: 'uraian', question: "Dua buah lingkaran memiliki perbandingan jari-jari 2 : 3. Tentukan perbandingan Luas kedua lingkaran tersebut!", kunci: "Perbandingan luas = (r1)² : (r2)² = 2² : 3² = 4 : 9." },
+            { type: 'uraian', question: "Sebuah roda menggelinding sebanyak 500 kali dan menempuh jarak total 628 meter. Tentukan panjang jari-jari roda tersebut dalam cm! (&pi; = 3,14)", kunci: "Jarak = Keliling &times; Putaran -> 628 m = Keliling &times; 500 -> Keliling = 1,256 m = 125,6 cm. Keliling = 2 &times; 3,14 &times; r -> 125,6 = 6,28 &times; r -> r = 20 cm." }
+        ];
+
+        let indeksSekarang = 0;
+        let skorPG = 0;
+        let skorIsian = 0;
+
+        function tampilkanSoal() {
+            const qBox = document.getElementById('question-area');
+            const headerTitle = document.getElementById('tipe-soal-title');
+            const progressText = document.getElementById('progress-text');
+
+            if (indeksSekarang < bankSoal.length) {
+                let s = bankSoal[indeksSekarang];
+                progressText.innerText = `Soal ${indeksSekarang + 1} dari ${bankSoal.length}`;
+                
+                if (s.type === 'pg') {
+                    headerTitle.innerText = "Tipe Soal: Pilihan Ganda 🎀";
+                    qBox.innerHTML = `
+                        <p><strong>${s.question}</strong></p>
+                        ${s.options.map((opt, i) => `<button class="btn-option" onclick="jawabPG(${i})">${opt}</button>`).join('')}
+                    `;
+                } else if (s.type === 'isian') {
+                    headerTitle.innerText = "Tipe Soal: Isian Singkat 🎀";
+                    qBox.innerHTML = `
+                        <p><strong>${s.question}</strong></p>
+                        <input type="text" id="ans-isian" class="input-isian" placeholder="Ketik jawabanmu disini (huruf kecil semua / angka saja)...">
+                        <button class="btn-submit" onclick="jawabIsian()">Kirim Jawaban</button>
+                    `;
+                } else if (s.type === 'uraian') {
+                    headerTitle.innerText = "Tipe Soal: Uraian Mandiri 🎀";
+                    qBox.innerHTML = `
+                        <p><strong>${s.question}</strong></p>
+                        <textarea id="ans-uraian" class="input-uraian" rows="4" placeholder="Tuliskan langkah pengerjaanmu di sini..."></textarea>
+                        <button class="btn-submit" onclick="jawabUraian()">Simpan Jawaban & Lanjut</button>
+                    `;
+                }
+            } else {
+                selesaiKuis();
+            }
+        }
+
+        function jawabPG(pilihan) {
+            if(pilihan === bankSoal[indeksSekarang].answer) skorPG++;
+            indeksSekarang++;
+            tampilkanSoal();
+        }
+
+        function jawabIsian() {
+            const userAns = document.getElementById('ans-isian').value.trim().toLowerCase();
+            if(userAns === bankSoal[indeksSekarang].answer) skorIsian++;
+            indeksSekarang++;
+            tampilkanSoal();
+        }
+
+        function jawabUraian() {
+            indeksSekarang++;
+            tampilkanSoal();
+        }
+
+        function selesaiKuis() {
+            document.getElementById('quiz-box').style.display = "none";
+            document.getElementById('result-box').style.display = "block";
+            
+            document.getElementById('score-text-pg').innerText = `Benar Pilihan Ganda: ${skorPG} / 5`;
+            document.getElementById('score-text-isian').innerText = `Benar Isian Singkat: ${skorIsian} / 5`;
+            
+            const kunciUraianArea = document.getElementById('kunci-uraian-area');
+            kunciUraianArea.innerHTML = "";
+            bankSoal.filter(s => s.type === 'uraian').forEach((s, idx) => {
+                kunciUraianArea.innerHTML += `
+                    <p><strong>Soal ${idx + 11}:</strong> ${s.question}</p>
+                    <p class="pembahasan" style="margin-bottom:15px;">${s.kunci}</p>
+                `;
+            });
+        }
+
+        function restartQuiz() {
+            indeksSekarang = 0;
+            skorPG = 0;
+            skorIsian = 0;
+            document.getElementById('quiz-box').style.display = "block";
+            document.getElementById('result-box').style.display = "none";
+            tampilkanSoal();
+        }
+
+        tampilkanSoal();
+    </script>
+</body>
+</html>
